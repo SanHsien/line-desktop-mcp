@@ -139,3 +139,7 @@ npm run test:python
 封面為 AI 生成的概念插圖，流程與速度圖為程式繪製，均非 LINE 官方素材或真實聊天截圖。
 
 本版僅提供本機 stdio 連線；不提供 HTTP／REST 服務，也不會自動載入啟動目錄的 `.env`。請透過 MCP 客戶端明確設定環境變數。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
