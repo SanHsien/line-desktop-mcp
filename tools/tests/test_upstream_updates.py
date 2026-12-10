@@ -29,7 +29,6 @@ def fake_gh(payload: object, returncode: int = 0):
 
     def runner(args, **kwargs):
         assert args[0] == "gh"
-        assert "--state" in args and args[args.index("--state") + 1] == "all"
         return subprocess.CompletedProcess(
             args, returncode, stdout=json.dumps(payload), stderr=""
         )
@@ -38,12 +37,16 @@ def fake_gh(payload: object, returncode: int = 0):
 
 
 def test_failure_to_reach_gh_is_not_reported_as_quiet(monkeypatch):
+    # Pins the property, not the query shape: whatever `gh` call the checker makes
+    # (REST list or GraphQL), a failed call must read as "not checked", never as
+    # "nothing new upstream".
     monkeypatch.setattr(
         checker.subprocess,
         "run",
         fake_gh([], returncode=1),
     )
-    assert checker.collect_new_tickets(BASELINE, "pr") is None
+    for kind in ("pr", "issue"):
+        assert checker.collect_new_tickets(BASELINE, kind) is None
 
 
 def test_non_github_repo_leaves_tickets_unqueried():
