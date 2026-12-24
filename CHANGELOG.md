@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (fork)
+
+- Read an empty detached composer correctly when LINE 26.6.0 labels it with the "輸入訊息" placeholder (upstream issue #5). Any other label is still refused.
+- Update cross-spawn, hono and @hono/node-server to clear one critical and two moderate npm advisories, and audit the shrinkwrap in CI.
+
 ## 3.3.9 — 2026-11-16 (Asia/Taipei)
 
 - Adapt the Windows CUA integration to version 0.46.1 structured snapshots and snapshot-bound element tokens.

@@ -224,3 +224,15 @@
 **fork 自有文件同步**：`README.en.md`、`docs/README.en.md`、`docs/MIGRATING.md` 改為 v3.3.9；`MIGRATING.md` 範例的 CUA 路徑改 0.46.1。工具數不變（Keep 是 `open_line_chat` 的分支）。
 
 **未驗證**：Keep筆記開窗、CUA 0.46.1 與 LINE 26.6.0.4004 在本 fork 的實機行為（上游自述有一次授權實測，本 fork 沒有）。仍在用 CUA 0.23.2／0.28.2 的安裝是否接受 `mcp --direct` 也未驗證；若 driver 啟動失敗，先升到 0.46.1。
+
+## 2026-12-25：issue #5–#7 審查、npm 相依漏洞
+
+上游 `main` 沒有新 commit。議題水位推進至 `#7`。
+
+| 項目 | 結論 | 理由 |
+| --- | --- | --- |
+| Issue #5：獨立視窗的輸入框標籤是「輸入訊息」，送訊息被拒 | 採用 | LINE 26.6.0.4004 的空白輸入框會帶提示文字當標籤、沒有值，`findDetachedComposerFallback` 把它當成未證實的草稿。改成標籤**完全等於**「輸入訊息」才視為空白，其他標籤照舊拒絕。做法參考回報者的修正，另外補上兩項測試。只收實機看過的繁中字樣；其他語言介面沒有證據，不猜 |
+| Issue #6：發行版的 npm 相依漏洞 | 採用 | `npm audit --omit=dev` 在本 fork 報 1 critical、2 moderate。更新 `cross-spawn` 7.1.2、`hono` 4.13.28、`@hono/node-server` 2.2.0，重跑為 0。Dependabot 對 `npm-shrinkwrap.json` 沒有開警示，所以 Dependency freshness 工作流程加上 `npm audit` |
+| Issue #7 | 不處理 | 沒有內容 |
+
+**未驗證**：沒有在真的 LINE 視窗上送訊息；上述行為由測試快照確認，實機證據來自上游回報者。

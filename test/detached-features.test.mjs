@@ -285,6 +285,30 @@ test('detached draft finds the unique rich composer while Search adds another Ed
   }
 });
 
+test('detached composer labelled only with the LINE placeholder is read as empty', async () => {
+  for (const names of [{ label: '輸入訊息' }, { label: '輸入訊息', name: '' }]) {
+    const opened = detachedElements().concat(detachedSearchBar())
+      .map(item => item.element_index === 90 ? { ...item, ...names } : item);
+    const { ui } = environment([
+      snapshot(opened, 'inspect'), snapshot(opened, 'draft-read'),
+    ], WINDOW, () => [WINDOW], {}, 'group');
+    const result = await ui.getDraft({ chatName: CHAT, chatType: 'group' });
+    assert.equal(result.draft, '');
+    assert.equal(result.verification.draft, 'detached-composer-empty-placeholder');
+  }
+});
+
+test('detached composer with any other unproven label is still refused', async () => {
+  for (const label of ['輸入訊息 晚點到', '未送出的草稿']) {
+    const opened = detachedElements().concat(detachedSearchBar())
+      .map(item => item.element_index === 90 ? { ...item, label } : item);
+    const { ui } = environment([
+      snapshot(opened, 'inspect'), snapshot(opened, 'draft-read'),
+    ], WINDOW, () => [WINDOW], {}, 'group');
+    await assert.rejects(ui.getDraft({ chatName: CHAT, chatType: 'group' }), { code: 'LINE_COMPOSER_UNVERIFIED' });
+  }
+});
+
 test('detached draft writing selects the rich composer, not the Search Edit', async () => {
   const opened = [...detachedElements(), ...detachedSearchBar()];
   const written = opened.map(item => item.element_index === 90

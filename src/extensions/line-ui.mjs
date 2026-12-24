@@ -2451,6 +2451,11 @@ function hasAncestorIndex(element, expectedIndex, byIndex) {
   return false;
 }
 
+// LINE 26.6.0 labels an empty detached composer with its placeholder and still
+// exposes the real text as a value once there is a draft. Only wording seen on a
+// real client belongs here; any other label stays unproven.
+const DETACHED_COMPOSER_PLACEHOLDERS = new Set(['輸入訊息']);
+
 /**
  * Live CUA evidence for a detached LINE chat window: its rich composer is
  * exactly one Edit with a direct Group child named qt_scrollarea_viewport.
@@ -2480,6 +2485,10 @@ function findDetachedComposerFallback(state) {
   }
   if (exactLabels(element).length === 0) {
     return { element, value: '', verification: 'detached-composer-empty-structure' };
+  }
+  const labels = exactLabels(element).filter(label => label !== '');
+  if (labels.length > 0 && labels.every(label => DETACHED_COMPOSER_PLACEHOLDERS.has(label))) {
+    return { element, value: '', verification: 'detached-composer-empty-placeholder' };
   }
   // A nonempty label without a value has not been proven to be complete draft
   // text. Leave it alone instead of treating it as empty or overwriting it.

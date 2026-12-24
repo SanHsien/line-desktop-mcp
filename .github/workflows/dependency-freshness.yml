@@ -6,6 +6,8 @@ on:
     paths:
       - requirements-dev.txt
       - requirements.txt
+      - package.json
+      - npm-shrinkwrap.json
       - tools/check_dependency_freshness.py
       - .github/dependabot.yml
       - .github/workflows/dependency-freshness.yml
@@ -44,6 +46,10 @@ jobs:
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
+
+      # Dependabot raises no alerts for npm-shrinkwrap.json, so ask npm directly.
+      - name: Audit the shipped npm dependencies
+        run: npm audit --omit=dev --audit-level=moderate
 
       - name: Check declared dependency ranges
         id: deps
