@@ -1,5 +1,7 @@
 # Repository review（Windows-only）
 
+- 唯讀驗收失敗。
+
 - Review date: 2026-09-12（初版）；2026-10-29（校正產品水位至上游 v3.3.8、最新 CI 與實測邊界）
 - Review baseline: `097324e678e6dba60a4c4e187054f8b7397a9100`（上游 v3.3.8）
 - Remediation: fork-local overlay（不回貢）

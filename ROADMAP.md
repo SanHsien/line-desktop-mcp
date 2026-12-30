@@ -9,7 +9,7 @@
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 驗證新版聊天室定位與唯讀上下文 | 新版視覺上下文確認、帶 ref 開啟聊天室、v3.3.9 Keep筆記開窗（CUA 0.46.1）尚無實機證據；維護者指定測試聊天室、短日期範圍與 LINE build 後，Claude 以 agent-desktop 唯讀驗收（只在已登入的 LINE Desktop 上做，不發送訊息） | 核對唯一 chat／account ref、標頭、日期與最小頁面結果；不發送訊息，證據去識別且不提交聊天資料；結果寫入 `docs/DECISIONS.md` 並把 `README.md:122` 的未驗證敘述改成有證據的敘述 | 維護者（指定測試聊天室與日期範圍）→ Claude 主 session（agent-desktop 唯讀驗收） | [docs/DECISIONS.md:173](docs/DECISIONS.md)、[docs/DECISIONS.md:187](docs/DECISIONS.md)、[README.md:122](README.md) |
+| 驗證新版聊天室定位與唯讀上下文 | 唯讀驗收失敗。新版視覺上下文確認、帶 ref 開啟聊天室、v3.3.9 Keep筆記開窗（CUA 0.46.1）尚無實機證據；維護者指定測試聊天室、短日期範圍與 LINE build 後，Claude 以 agent-desktop 唯讀驗收（只在已登入的 LINE Desktop 上做，不發送訊息） | 核對唯一 chat／account ref、標頭、日期與最小頁面結果；不發送訊息，證據去識別且不提交聊天資料；結果寫入 `docs/DECISIONS.md` 並把 `README.md:122` 的未驗證敘述改成有證據的敘述 | 維護者（指定測試聊天室與日期範圍）→ Claude 主 session（agent-desktop 唯讀驗收） | [docs/DECISIONS.md:173](docs/DECISIONS.md)、[docs/DECISIONS.md:187](docs/DECISIONS.md)、[README.md:122](README.md) |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
